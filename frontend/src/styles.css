@@ -1,0 +1,479 @@
+.panel-header p {
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 0.2rem;
+}
+
+.search-row {
+  position: relative;
+}
+
+.search-row input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.suggestions {
+  position: absolute;
+  top: 3rem;
+  width: 100%;
+  background: rgba(10, 10, 34, 0.95);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 2;
+  padding: 0.5rem 0;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.suggestions div {
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.suggestions div:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  color: #aaa;
+  font-size: 0.8rem;
+  letter-spacing: 0.9px;
+}
+
+.filters select,
+.filters input,
+.filters .age-sliders input {
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+}
+
+select {
+  color: #111;
+  background: #fff;
+}
+
+select option,
+.filters select option {
+  color: #111;
+  background: #fff;
+}
+
+.prediction-stat-line {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.stat-line-entry {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 0.8rem;
+  text-align: center;
+}
+
+.prediction-stat-line span {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.confidence-card,
+.over-under-card {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.confidence-card ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1rem;
+  color: #aaa;
+}
+
+.best-bets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.best-bet-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.prediction-meta select {
+  color: #111;
+}
+
+.leader-controls {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.leader-controls button {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.leader-controls .active {
+  background: #1d428a;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+td.highlight {
+  background: rgba(255, 107, 53, 0.15);
+}
+
+.comparison-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.compare-label {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.comparison-table.multi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.comparison-bars {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.comparison-bar {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 0.2rem;
+  position: relative;
+}
+
+.comparison-bar span {
+  display: block;
+  height: 8px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ff6b35, #c8102e);
+}
+
+.comparison-bar small {
+  position: absolute;
+  top: -16px;
+  left: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  color: #aaa;
+}
+:root {
+  font-family: 'Roboto', sans-serif;
+  background-color: #0d0d1a;
+  color: #fff;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #050511 0%, #0c1337 70%);
+}
+
+.page {
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.hero {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+  border-radius: 18px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: #ff6b35;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.lead {
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 1.5rem;
+}
+
+.hero select {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.panel {
+  background: #11122b;
+  border-radius: 18px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.panel h2 {
+  margin-top: 0;
+  color: #ff6b35;
+}
+
+.stat-box {
+  border-radius: 12px;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #999;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-top: 0.4rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+th {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.8rem;
+  color: #ff6b35;
+}
+
+.chart-wrapper {
+  width: 100%;
+  height: 250px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+.comparison-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.comparison-row strong {
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.comparison-table {
+  margin-top: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.comparison-table span {
+  width: 80px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.positive {
+  color: #0ddc69;
+}
+
+.negative {
+  color: #ff6b35;
+}
+
+.prediction-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.prediction-grid label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+.prediction-grid input {
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.comparison-suggestion-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.comparison-suggestion-grid button {
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.comparison-suggestion-grid button.selected {
+  border-color: #ff6b35;
+  background: rgba(255, 107, 53, 0.2);
+}
+
+.comparison-helper {
+  margin-top: 0.6rem;
+  color: #bbb;
+  font-size: 0.85rem;
+}
+
+.prediction-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.prediction-meta label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: #aaa;
+}
+
+.prediction-meta select {
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.prediction-grid button,
+button {
+  outline: none;
+  border: none;
+  padding: 0.9rem 1.2rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff6b35, #c8102e);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.prediction-card {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.loading {
+  text-align: center;
+  padding: 1rem;
+}
+
